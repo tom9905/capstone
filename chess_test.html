@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chessboard Working Test</title>
+
+  <!-- Chessboard.js CSS (WORKING) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessboardjs@1.0.0/www/css/chessboard.css">
+
+  <style>
+    body {
+      background: #111;
+      color: white;
+      font-family: Arial;
+      padding: 40px;
+    }
+    #board {
+      width: 500px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 15px;
+      margin-right: 10px;
+      border-radius: 6px;
+      border: none;
+      background: #333;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Chessboard.js + Chess.js Functional Test</h1>
+
+<div id="board"></div>
+
+<button onclick="prevMove()">⏮ Prev</button>
+<button onclick="playMoves()">▶ Play All</button>
+<button onclick="nextMove()">⏭ Next</button>
+
+<!-- Chess.js (WORKING GLOBAL VERSION) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+
+<!-- Chessboard.js (WORKING) -->
+<script src="https://cdn.jsdelivr.net/npm/chessboardjs@1.0.0/www/js/chessboard.js"></script>
+
+<script>
+  let game = new Chess();
+  let board = Chessboard('board', 'start');
+
+  // sample SAN moves
+  let moves = ["d4", "Nf6", "c4", "e6", "Nc3", "Bb4", "g3", "O-O"];
+  let moveIndex = 0;
+
+  function applyMove(index) {
+    game.reset();
+    for (let i = 0; i <= index; i++) {
+      game.move(moves[i]);
+    }
+    board.position(game.fen());
+  }
+
+  function nextMove() {
+    if (moveIndex < moves.length - 1) {
+      moveIndex++;
+      applyMove(moveIndex);
+    }
+  }
+
+  function prevMove() {
+    if (moveIndex > 0) {
+      moveIndex--;
+      applyMove(moveIndex);
+    }
+  }
+
+  function playMoves() {
+    moveIndex = 0;
+    applyMove(0);
+
+    function step() {
+      if (moveIndex < moves.length - 1) {
+        moveIndex++;
+        applyMove(moveIndex);
+        setTimeout(step, 600);
+      }
+    }
+
+    setTimeout(step, 600);
+  }
+</script>
+
+</body>
+</html>
